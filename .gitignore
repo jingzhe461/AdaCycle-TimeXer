@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.npz
+*.npy
+*.log
+data/raw/electricity.csv
+data/raw/electricity_cleaned.csv
+!data/processed/*/unreleased_interpolation.npz

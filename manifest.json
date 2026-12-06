@@ -1,0 +1,240 @@
+{
+  "inputs": {
+    "cleaning_rules.json": "b2c8556f83fe0b3a2c0bdaf06d028a311e6a6ebba8400da4e4dffca29262a088",
+    "Fox/hourly.csv": "fb497d9d4f62472fdada2f7b49a4e3dc0bbdce9bd7cd73ae405c7f341f52f995",
+    "Fox/unreleased_interpolation.npz": "5119be6a17930354e8d76a1e5b86fd26526d7fbc596e23ea15c188479a64c303",
+    "Rat/hourly.csv": "8ea80f46d18a64db4ba85dfd7cda0cbf70045b0a07d9f996cd05a5fc170bae17",
+    "Rat/unreleased_interpolation.npz": "cedf4d1432b40b831e3698f647ad6c64abd3e0ddd53d0fb60b2dd53ed04552b6"
+  },
+  "baselines": {
+    "CycleNet": {
+      "repository": "https://github.com/ACAT-SCUT/CycleNet",
+      "commit": "d807e51fc2dcd143885ee639d97965a7ab0926f4",
+      "preset_files": [
+        "CycleNet/scripts/CycleNet/Linear-Input-336/electricity.sh",
+        "CycleNet/run.py",
+        "CycleNet/utils/tools.py"
+      ]
+    },
+    "TimeXer": {
+      "repository": "https://github.com/thuml/TimeXer",
+      "commit": "76011909357972bd55a27adba2e1be994d81b327",
+      "preset_files": [
+        "TimeXer/scripts/forecast_exogenous/EPF/TimeXer.sh",
+        "TimeXer/run.py",
+        "TimeXer/utils/tools.py"
+      ]
+    },
+    "DAG": {
+      "repository": "https://github.com/decisionintelligence/DAG",
+      "commit": "0758990e2c73bb54138ea3e7b11a35cbc5476bcc",
+      "preset_files": [
+        "DAG/scripts/w_future/DAG.sh",
+        "DAG/ts_benchmark/baselines/dag/dag.py",
+        "DAG/ts_benchmark/baselines/dag/utils/tools.py"
+      ]
+    },
+    "GCGNet": {
+      "repository": "https://github.com/decisionintelligence/GCGNet",
+      "commit": "4c48c87402ea8a975c14889c6aaf74ecebff222a",
+      "preset_files": [
+        "GCGNet/scripts/forecasting/GCGNet.sh",
+        "GCGNet/ts_benchmark/baselines/GCGNet/GCGNet.py",
+        "GCGNet/ts_benchmark/baselines/GCGNet/utils/tools.py"
+      ]
+    },
+    "CrossLinear": {
+      "repository": "https://github.com/mumiao2000/CrossLinear",
+      "commit": "d22366e2f59ced560a02b2b1c7cc673e3c02a13f",
+      "preset_files": [
+        "CrossLinear/scripts/exogenous_forecast/EPF/CrossLinear.sh",
+        "CrossLinear/run.py",
+        "CrossLinear/utils/tools.py"
+      ]
+    },
+    "_historical_candidate_sources": {
+      "DAG": {
+        "repository": "https://github.com/decisionintelligence/DAG",
+        "commit": "0758990e2c73bb54138ea3e7b11a35cbc5476bcc",
+        "upstream_sha256": {
+          "LICENSE": "50a885e5eea0e0c5c39c417a4f602bf99c18e340ec494a4840b33f537c651501",
+          "README.md": "240ced10160b28c05a502125eb0db605b5d7279d1eddbc958382317898f4b57a",
+          "requirements.txt": "712878e69f1222d24f54f7ed5e2d1769448988aea9da2159efa54dd98f9dfdfc",
+          "scripts/w_future/DAG.sh": "f47f939cc6d6f0e37e7943c999d16bdca1b655b780b1f1c5874d905a4584d0e5",
+          "ts_benchmark/baselines/dag/__init__.py": "7c86cc07a3461809e7937f8925c44ce605069276ca9aedf5bfc5c70a4eb50b3e",
+          "ts_benchmark/baselines/dag/dag.py": "41165990881828a43d837791810fded5b6e429834e5970fd59686ced33ba4145",
+          "ts_benchmark/baselines/dag/layers/CC_EncDec.py": "48710ae9b8abc79642d4adb9a728442281103145614772e524f6f8310cfb8339",
+          "ts_benchmark/baselines/dag/layers/Embed.py": "531047e17c50357d0093b54bdae33dad0f923c1670629c7d7127ecc94a85ca00",
+          "ts_benchmark/baselines/dag/layers/SelfAttention_Family.py": "486f5493c3f7214ca7d32f88248cb83752235b94b93204c2a5a36ce46525a778",
+          "ts_benchmark/baselines/dag/layers/TC_EncDec.py": "094fc25f070794f7545a4e07019fea34ec228e7e6d9d341acf7e68469351c9ef",
+          "ts_benchmark/baselines/dag/layers/Transformer_EncDec.py": "c3bb0a411a6df5bdb86f33589ae851304907084974c0a155138f1902aae653d3",
+          "ts_benchmark/baselines/dag/layers/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ts_benchmark/baselines/dag/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ts_benchmark/baselines/dag/models/dag_model.py": "d26c3d861f10faeb6a48ea7ffe9064ec385e3152e584eca8cc96862d408dec79",
+          "ts_benchmark/baselines/dag/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ts_benchmark/baselines/dag/utils/tools.py": "097e82b8e3e87b928ab714c1d26f28b0f59788218b65f13225190208321ac029"
+        },
+        "license": "MIT"
+      },
+      "GCGNet": {
+        "repository": "https://github.com/decisionintelligence/GCGNet",
+        "commit": "4c48c87402ea8a975c14889c6aaf74ecebff222a",
+        "upstream_sha256": {
+          "LICENSE": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241",
+          "README.md": "da13adb09826b259dcfeef083894ea10ffa1fed7fe2f4f3c01f82b7b629380ad",
+          "requirements.txt": "712878e69f1222d24f54f7ed5e2d1769448988aea9da2159efa54dd98f9dfdfc",
+          "scripts/forecasting/GCGNet.sh": "2a072e0c855f247ead6f181aaceb25da6020ff0da141e5027962f5259f1f3f60",
+          "ts_benchmark/baselines/GCGNet/GCGNet.py": "55b0a4df5a115145e61eff762d38a99179186627bfa041769dab6a887fab0a45",
+          "ts_benchmark/baselines/GCGNet/__init__.py": "29a8f8bece6257fc35df87a0391b903ddc26bae375a2457b74a5ee99e958649c",
+          "ts_benchmark/baselines/GCGNet/layers/Embed.py": "45a7be70bf31772a752edda304903a5047490ac52e8c11bc5f90d8a383d9261a",
+          "ts_benchmark/baselines/GCGNet/layers/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ts_benchmark/baselines/GCGNet/layers/blocks.py": "ea0f3e4fa08c0fdead367d6c1004e67d4aaa9ca01dd5dc15b443352e81779da4",
+          "ts_benchmark/baselines/GCGNet/layers/graph.py": "595beb743d9738306612ab5edb0530b6a21d87efcfd16162fa071ce1e88fe373",
+          "ts_benchmark/baselines/GCGNet/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ts_benchmark/baselines/GCGNet/models/gcgnet_model.py": "61ac164c8cb134512a85a7a51b40c31e0850f5558e3d24c651fa3e6ffbb1b8ba",
+          "ts_benchmark/baselines/GCGNet/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ts_benchmark/baselines/GCGNet/utils/tools.py": "097e82b8e3e87b928ab714c1d26f28b0f59788218b65f13225190208321ac029",
+          "ts_benchmark/baselines/GCGNet/utils/utils.py": "a43f673727074bad86ca31073fe888c0ec4129598a683b9ef36232be9eba8ce6"
+        },
+        "license": "MIT",
+        "runtime_optimizations": {
+          "fixed_topology": "non-persistent buffers for masks, identity and graph indices",
+          "top_p_gating": "fixed-shape scatter instead of nonzero indexing",
+          "alignment_target": "no_grad for the already-detached target branch, same random draws",
+          "verification": "benchmark_blackwell.py against original user ZIP, all three sites/four horizons, predictions/loss/gradients/RNG/two AdamW updates/evaluation exactly equal",
+          "upstream_files": "unchanged"
+        }
+      },
+      "CrossLinear": {
+        "repository": "https://github.com/mumiao2000/CrossLinear",
+        "commit": "d22366e2f59ced560a02b2b1c7cc673e3c02a13f",
+        "license": "No LICENSE file present at the recorded commit; retain author attribution; no license inferred",
+        "upstream_sha256": {
+          "models/CrossLinear.py": "a062ac97231c55384c621f27981b8225bb87822f50704df201b381dd8e037593",
+          "README.md": "f910f92ceffd79cd9db7f522af752a10038d0909af7e162f3450303bc6aa35d4",
+          "scripts/exogenous_forecast/EPF/CrossLinear.sh": "251784bb1a8eb57f31928368a0abc61be3e7b15f16ca4d02804630d13844b7d5"
+        }
+      }
+    }
+  },
+  "results": {
+    "scope": {
+      "jobs": 360,
+      "test_metric_rows": 1680,
+      "seeds": [
+        42,
+        2024,
+        2025,
+        777,
+        1234
+      ],
+      "sites": [
+        "Fox",
+        "Rat"
+      ],
+      "horizons": [
+        24,
+        48,
+        96,
+        168
+      ],
+      "models": [
+        "AdaCycle-TimeXer",
+        "CycleNet",
+        "TimeXer",
+        "DAG",
+        "GCGNet",
+        "CrossLinear",
+        "AdaCycle-w/o-RCF",
+        "AdaCycle-w/o-Cluster",
+        "AdaCycle-StaticCycle"
+      ]
+    },
+    "source_snapshots": {
+      "primary_four": {
+        "jobs": 192,
+        "completed_utc": "2026-11-24T14:37:06.421289+00:00",
+        "study_plan_sha256": "e9cde5014087de6aa1a725a61bbba38a20267637371df23666fac0796ce438d8",
+        "fixed_plan_sha256": "d606799988a96b1d1e230b3b406c4c5aa54596035c7fbce93001ff5092b67059",
+        "frozen_checkpoints_sha256": "d7931922892e5e737f835617194af20afc48b6953347631feb17f11d7198d933",
+        "server_metric_manifest_sha256": "b082f90e5c5dfe4c451fdbd0615697205ae4b1fc4dc161cfb9939e50a9841240",
+        "all_local_metric_files_match_server": true
+      },
+      "primary_1234": {
+        "jobs": 48,
+        "completed_utc": "2026-11-23T16:30:51.241581+00:00",
+        "study_plan_sha256": "4bfd49836cb857d504b8fe7c5c34c59c9b393bf556816ce38cf42e2470f9d5f4",
+        "fixed_plan_sha256": "a96167d9d43f61c74de0fcfe8bda64ed1981423adbd0794281a8698f5232146f",
+        "frozen_checkpoints_sha256": "d260f1e9982340ea8c69e2b823433fe16a94cbdcb7b674abc7a2a08e1557ffb0",
+        "server_metric_manifest_sha256": "0101f44d5bc122b3855a3fd260cdf53b93a37e6831f9aad8bde5a7e53f506116",
+        "all_local_metric_files_match_server": true
+      },
+      "server_results/ablations": {
+        "jobs": 120,
+        "completed_utc": "2026-11-25T02:01:35.284118+00:00",
+        "study_plan_sha256": "a9cbde40f31c12607ed9342f98a89ec2d6e10cd31baaa9df76f368b8015b5f40",
+        "fixed_plan_sha256": "0297badcd48ff5a7696f3e21a9258a0450e2048911e1882986cb9be2f080cdf4",
+        "frozen_checkpoints_sha256": "aef1c258029b9b86cec36456c548370d01c8e9b048c4e19c061d7494ebe9831d",
+        "server_metric_manifest_sha256": "3941ff30baf5b1eb4df7a9370650442dc14384aea76067e1fd585bc33008d081",
+        "all_local_metric_files_match_server": true
+      }
+    },
+    "verified": [
+      "expected job coverage and uniqueness",
+      "original configuration signatures",
+      "frozen study seal and plan digest",
+      "config and completion hashes in frozen record",
+      "training summary and history hashes",
+      "test metric CSV against signed test completion",
+      "best-checkpoint hash agreement across freeze, training and test markers",
+      "exact original CSV numeric strings",
+      "all 360 test metric files match the current original server copies by SHA256"
+    ],
+    "checkpoint_files_rehashed": false,
+    "checkpoint_note": "Some comparison weights are not in the local archive; checkpoint hashes were checked between the original signed records. No weights or prediction arrays are bundled.",
+    "regenerated_training_or_test": false,
+    "files": {
+      "test_metrics.csv": "62e311a366eeae09e09b85a20e34882a296f416a8718675c7568e1d862075e22",
+      "run_summary.csv": "f112a3afd8d4b6b1fff36047fa4c1fd018b6f5f4d0fa0db9889db47368ef0642"
+    }
+  },
+  "raw_data": {
+    "electricity.csv": {
+      "sha256": "039d909d8981e2d69eaeb366144e6ab7e84fa5e7e216aee42bddd95384a66418",
+      "bytes": 174239039,
+      "used_by_preprocessing": false,
+      "role": "original electricity table retained for traceability"
+    },
+    "electricity_cleaned.csv": {
+      "sha256": "b6ffc9b4dfcefe5c753594730a08ae822b0d50fec6815abb8f185591e6c630a3",
+      "bytes": 174977911,
+      "used_by_preprocessing": true,
+      "role": "input consumed by the completed preprocessing pipeline"
+    },
+    "weather.csv": {
+      "sha256": "a8189f1c6acdf3b9933a9e6354b8e7c1278cd56a7075929623a17565d44f04bd",
+      "bytes": 19457782,
+      "used_by_preprocessing": true,
+      "role": "input consumed by the completed preprocessing pipeline"
+    },
+    "metadata.csv": {
+      "sha256": "992d0b29f24f96ad4332bc4dbb534b7bdd7dd2689aad093f94e93068ecddca02",
+      "bytes": 272024,
+      "used_by_preprocessing": true,
+      "role": "input consumed by the completed preprocessing pipeline"
+    }
+  },
+  "data_bundle": {
+    "raw_directory": "data/raw",
+    "processed_directory": "data/processed",
+    "raw_files": 4,
+    "processed_files": 5,
+    "raw_bytes": 368946756,
+    "processed_bytes": 4685529,
+    "original_electricity_table": "data/raw/electricity.csv",
+    "preprocessing_electricity_input": "data/raw/electricity_cleaned.csv",
+    "processed_files_are_original_experiment_inputs": true,
+    "preprocessing_rerun": false,
+    "formal_experiments_rerun": false
+  }
+}
