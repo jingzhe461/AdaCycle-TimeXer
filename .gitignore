@@ -12,3 +12,5 @@ checkpoints/
 data/raw/electricity.csv
 data/raw/electricity_cleaned.csv
 !data/processed/*/unreleased_interpolation.npz
+!results/interpretability/Fox/H24/seed42/best.pt
+.ruff_cache/

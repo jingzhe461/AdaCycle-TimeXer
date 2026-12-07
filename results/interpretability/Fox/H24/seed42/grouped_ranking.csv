@@ -1,0 +1,22 @@
+feature,mean_abs_contribution
+Clock,0.0
+Future windSpeed,3.3213458591037326
+Future seaLvlPressure,9.601751539442274
+Future cloudCoverage,10.296980963812935
+Historical windSpeed,10.568851682874891
+Historical cloudCoverage,15.586914486355251
+Future dewTemperature,17.066622840033638
+Historical seaLvlPressure,20.80864906311035
+Month,26.376699871487087
+Historical dewTemperature,29.319085439046223
+Holiday regime and school recess,36.08015484280057
+Past load day -4,83.91455756293402
+Past load day -6,94.41258218553331
+Past load day -7,122.60042190551758
+Past load day -3,123.76748614841037
+Past load day -5,135.1273521847195
+Past load day -2,250.48142645094129
+Historical airTemperature,350.56960995992023
+Future airTemperature,404.95314174228247
+Weekday and weekend,754.1543521881104
+Past load day -1,1554.2494667900933

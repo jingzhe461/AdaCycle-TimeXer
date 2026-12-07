@@ -1,12 +1,14 @@
 # AdaCycle-TimeXer
 
-BDG2电力负荷预测的核心实验代码、原始与处理后数据及已完成结果。包含主模型、五个基线、三个消融和五个训练种子；组织方式参考[FA-M2TN](https://github.com/shuhaochen618-svg/FA-M2TN)，将数据处理、模型、训练/评估和运行脚本分开，结果集中在本页展示。
+BDG2电力负荷预测的实验代码、数据及已完成结果。包含主模型、五个基线、三个消融、五个训练种子，以及论文第3.7节/Fig.7的可解释性计算与结果。组织方式参考[FA-M2TN](https://github.com/shuhaochen618-svg/FA-M2TN)，数据处理、模型、训练/评估与解释计算按功能分开，通过`run.py`统一调用。仓库共47个文件，其中21个Python文件。
 
-## 下载完整版本
+本页直接展示[五种子实验结果](#实验结果)和[可解释性分析及SHAP Top-10结果](#可解释性分析)。
 
-**[下载代码、全部原始数据、处理后数据与结果完整包](https://github.com/jingzhe461/AdaCycle-TimeXer/releases/download/experiments-v1.0.0/AdaCycle-TimeXer_code_data_results.zip)**（约140 MB，38个文件），[SHA256校验文件](https://github.com/jingzhe461/AdaCycle-TimeXer/releases/download/experiments-v1.0.0/AdaCycle-TimeXer_code_data_results.zip.sha256)。
+## 获取代码与原始数据
 
-Git仓库及“Code → Download ZIP”包含全部实验代码、结果、5个处理后输入和天气/建筑原始表，可直接运行模型。两张超过100 MiB的电力CSV保存在上述Release完整包；如需从原始数据重建，请下载完整包，解压后其`data/raw`包含所需的全部4个文件。完整包中`data/processed`与本仓库逐字节一致。
+优先下载[当前仓库源码](https://github.com/jingzhe461/AdaCycle-TimeXer)（“Code → Download ZIP”或克隆）。当前版本包含统一入口、全部实验结果、5个处理后输入、天气/建筑原始表，以及论文代表案例的解释结果和冻结权重，可以直接运行模型或校验解释结果。
+
+**[原数据全量Release包 experiments-v1.0.0](https://github.com/jingzhe461/AdaCycle-TimeXer/releases/download/experiments-v1.0.0/AdaCycle-TimeXer_code_data_results.zip)**（约140 MB、38个文件）继续保留，附[SHA256校验文件](https://github.com/jingzhe461/AdaCycle-TimeXer/releases/download/experiments-v1.0.0/AdaCycle-TimeXer_code_data_results.zip.sha256)。这是旧版代码、数据与结果归档，代码仍使用旧的独立脚本入口，未集成本次可解释性模块。需要重建原始数据时，先下载当前源码，再从该Release包取出`data/raw/electricity.csv`与`data/raw/electricity_cleaned.csv`放入当前项目同名目录；这两张电力表超过100 MiB，未直接纳入Git。其余数据已在当前仓库提供，Release中的`data/processed`与当前仓库逐字节一致。不要用旧Release代码覆盖当前源码。
 
 此前的[数据归档版datasets-v1.0.0](https://github.com/jingzhe461/AdaCycle-TimeXer/releases/tag/datasets-v1.0.0)继续保留。[DATA_MANIFEST.csv](DATA_MANIFEST.csv)和[SHA256SUMS.txt](SHA256SUMS.txt)对应该旧版数据归档；本次实验版的输入与结果校验以[manifest.json](manifest.json)为准。数据来源与署名见[DATA_SOURCES.md](DATA_SOURCES.md)，BDG2原始许可见[BDG2-UPSTREAM-LICENSE.txt](BDG2-UPSTREAM-LICENSE.txt)。
 
@@ -25,17 +27,18 @@ Git仓库及“Code → Download ZIP”包含全部实验代码、结果、5个�
 
 ## 目录
 
-Release完整包共38个文件：原29个代码、说明与结果文件，加9个数据文件。Git仓库包含其中36个文件，另保留4个既有数据来源、许可与旧版校验文件，并用`.gitattributes`保持数据和结果文件的原始换行字节；两张大电力表从Release获取。以下省略各包的`__init__.py`、`.gitattributes`及旧版数据归档说明；数据文件明细见“数据”一节。
+当前Git仓库共47个文件、21个Python文件。训练、预处理与解释入口合并到`run.py`，可解释性说明并入本页，专项测试并入`tests/test_core.py`；数值算法保留独立模块。两张大电力表从上述旧版Release获取，不计入47个文件。以下省略各包的`__init__.py`、`.gitattributes`及4个既有数据来源、许可与旧版校验文件；数据文件明细见“数据”一节。
 
 ```text
 AdaCycle-TimeXer/
-├── run.py                    # 统一计划、训练、测试、汇总入口
+├── run.py                    # 训练/测试/汇总、prepare-data、explain统一入口
 ├── adacycle/
 │   ├── config.py             # 固定实验协议与模型参数
 │   ├── training.py           # 损失、早停、恢复和数值重试
 │   ├── evaluation.py         # 冻结权重测试与逐种子汇总
 │   ├── study.py              # 并行调度、签名与冻结
 │   ├── utils.py              # 批次缓存、文件操作和校验
+│   ├── interpretability.py   # 三分量分解、周期系数与分组SHAP计算
 │   ├── data/
 │   │   ├── dataset.py        # 起报时刻安全的输入窗口
 │   │   └── preprocess.py     # 清洗、特征、聚类和聚合
@@ -48,16 +51,22 @@ AdaCycle-TimeXer/
 │       ├── dag.py
 │       ├── gcgnet.py
 │       └── crosslinear.py
-├── scripts/
-│   ├── run.sh                # 通过--suite选择实验范围
-│   └── prepare_data.py       # 可选原始数据清洗入口
 ├── data/
 │   ├── raw/                  # 天气/建筑表；两张电力表从Release获取
 │   └── processed/            # 正式实验使用的5个处理后文件
 ├── results/
 │   ├── test_metrics.csv      # 1680行完整精度测试指标
-│   └── run_summary.csv       # 360项任务的训练摘要与签名
-├── tests/test_core.py
+│   ├── run_summary.csv       # 360项任务的训练摘要与签名
+│   └── interpretability/
+│       ├── manifest.json     # 40组解释任务索引、来源与文件哈希
+│       └── Fox/H24/seed42/
+│           ├── best.pt                   # 论文代表案例原冻结权重，约2 MB
+│           ├── decomposition.csv         # 240小时的三分量、预测及实测值
+│           ├── cycle_prototypes.csv      # 两条24小时标准化周期原型
+│           ├── cycle_coefficients.csv    # 240小时×4簇的alpha、gamma
+│           ├── grouped_shap.csv          # 6048行归因及蒙特卡洛标准误
+│           └── grouped_ranking.csv       # 21组的平均绝对贡献
+├── tests/test_core.py        # 核心实验与可解释性检查
 ├── manifest.json             # 原始/处理后数据哈希、基线来源与结果核验
 ├── requirements.txt
 ├── THIRD_PARTY_LICENSES.txt
@@ -67,7 +76,7 @@ AdaCycle-TimeXer/
 
 ## 安装
 
-支持Linux/macOS，建议Python 3.11或3.12。原实验环境为Python 3.12.3、PyTorch 2.8.0+cu128、NumPy 1.26.4、Pandas 2.2.3、scikit-learn 1.4.2。CUDA构建需适配本机驱动；Windows使用WSL2。训练、评估与预处理依赖统一列于`requirements.txt`。
+支持Linux/macOS，建议Python 3.11或3.12。原实验环境为Python 3.12.3、PyTorch 2.8.0+cu128、NumPy 1.26.4、Pandas 2.2.3、scikit-learn 1.4.2。CUDA构建需适配本机驱动；Windows使用WSL2。训练、评估、预处理与解释计算共用`requirements.txt`。
 
 ```bash
 python3 -m venv .venv
@@ -88,9 +97,9 @@ python run.py --stage check-data
 统一脚本支持完整360项、模型比较240项、消融120项，分别使用独立输出目录：
 
 ```bash
-bash scripts/run.sh --suite all --output ./outputs/all --device cuda
-bash scripts/run.sh --suite comparison --output ./outputs/comparison --device cuda
-bash scripts/run.sh --suite ablations --output ./outputs/ablations --device cuda
+python run.py --stage all --suite all --output ./outputs/all --device cuda
+python run.py --stage all --suite comparison --output ./outputs/comparison --device cuda
+python run.py --stage all --suite ablations --output ./outputs/ablations --device cuda
 ```
 
 单项训练，再独立测试：
@@ -111,7 +120,7 @@ python run.py --stage test \
 
 ## 数据
 
-Release完整包包含本项目所需的BDG2原始电力、天气、建筑信息及上游清洗电力表，以及正式实验使用的Fox/Rat处理后序列。Git仓库直接提供5个处理后文件和原始天气/建筑表，两张电力表需从完整包获取。9个数据文件均直接复制自已有数据与实验归档，未重新清洗。代码和两份结果CSV与29文件精简版保持一致。本包不含训练权重或逐点预测数组；完整指标和训练摘要保存在`results/`。
+旧版Release完整包包含本项目所需的BDG2原始电力、天气、建筑信息及上游清洗电力表，以及正式实验使用的Fox/Rat处理后序列。当前Git仓库直接提供5个处理后文件和原始天气/建筑表，两张电力表需从Release获取。9个数据文件均直接复制自已有数据与实验归档，未重新清洗。正式实验的两份结果CSV保留原始字节；完整指标和训练摘要保存在`results/`。当前版本另提供论文Fox/H24/seed42代表案例的冻结权重与5份解释CSV，未打包其余训练权重或全部逐点预测数组。
 
 ```text
 data/
@@ -144,10 +153,10 @@ data/
 
 ### 从原始BDG2重建
 
-先下载并解压Release完整包，其中`data/raw`包含所需的`electricity_cleaned.csv`、`weather.csv`、`metadata.csv`，保留全体建筑供训练期聚类，不要先截取Fox/Rat来重拟合K-means。直接运行模型可使用已有`data/processed`；只有需要重建预处理时才运行下列命令，并输出到新目录：
+先按“获取代码与原始数据”一节将Release的两张电力表加入当前源码的`data/raw`，所需的`electricity_cleaned.csv`、`weather.csv`、`metadata.csv`即已齐全。保留全体建筑供训练期聚类，不要先截取Fox/Rat来重拟合K-means。直接运行模型可使用已有`data/processed`；只有需要重建预处理时才运行下列命令，并输出到新目录：
 
 ```bash
-python scripts/prepare_data.py --raw-root ./data/raw \
+python run.py prepare-data --raw-root ./data/raw \
   --output ./outputs/rebuilt_processed --workers 4
 ```
 
@@ -175,6 +184,92 @@ python scripts/prepare_data.py --raw-root ./data/raw \
 
 主模型、三个消融、DAG和GCGNet使用目标时刻实测天气（oracle）；TimeXer和CrossLinear使用历史天气/日历，CycleNet使用历史负荷和周期。未来负荷只作训练标签或评估目标。
 
+## 可解释性分析
+
+对应论文第3.7节和Fig.7的解释计算已并入当前工程。代表案例为 **Fox、H=24 h、模型训练种子42**：[案例目录](results/interpretability/Fox/H24/seed42)完整提供原冻结权重[best.pt](results/interpretability/Fox/H24/seed42/best.pt)（约2 MB）及下表的5份CSV，共6个文件。计算代码为[adacycle/interpretability.py](adacycle/interpretability.py)，复用核心模型、数据加载器与5个处理后输入，只读取冻结权重，不重新训练或选择权重。本版保留解释计算与结果，不包含绘图代码。
+
+### 四项分析与结果文件
+
+| 论文分析项 | 计算函数与方法 | 结果CSV |
+| --- | --- | --- |
+| Fig.7(a)：三分量分解 | `decomposition_window()`、`decomposition_tables()`；分离calendar base、modulation、residual | [decomposition.csv](results/interpretability/Fox/H24/seed42/decomposition.csv)：连续240小时的分量、预测与实测负荷 |
+| Fig.7(b)：双周期原型 | `decomposition_tables()`；读取两条已训练的标准化周期原型 | [cycle_prototypes.csv](results/interpretability/Fox/H24/seed42/cycle_prototypes.csv)：两条24小时原型 |
+| Fig.7(c)：日历门控与幅值系数 | `decomposition_tables()`；导出每个目标时刻、每簇的alpha和gamma | [cycle_coefficients.csv](results/interpretability/Fox/H24/seed42/cycle_coefficients.csv)：240小时×4簇，共960行 |
+| Fig.7(d)：分组SHAP与重要性 | `ForecastAdapter`、`permutation_shap()`、`grouped_shap_tables()`；21组Permutation SHAP | [grouped_shap.csv](results/interpretability/Fox/H24/seed42/grouped_shap.csv)：6048行贡献与标准误；[grouped_ranking.csv](results/interpretability/Fox/H24/seed42/grouped_ranking.csv)：21组平均绝对贡献 |
+
+分解、原型、系数与排序这4份CSV保留原文件字节。`grouped_shap.csv`从原`grouped_and_temporal_SHAP.csv`筛选`scheme=grouped`、`sample_type=uniform`、`reference_quantile=0.5`，保留每个选中字段的原始字符串。来源、变换及哈希见[解释结果manifest](results/interpretability/manifest.json)。
+
+### SHAP Top-10原始结果
+
+下表直接取上述`grouped_ranking.csv`中21组的前10名，按`mean_abs_contribution`降序排列，保留CSV的原始数值精度。每个值为12个测试起点×24个预测步的平均绝对贡献，单位为kWh，仅描述这一代表检查点。
+
+| 排名 | 特征组（原CSV名称） | mean_abs_contribution（kWh） |
+| ---: | --- | ---: |
+| 1 | Past load day -1 | 1554.2494667900933 |
+| 2 | Weekday and weekend | 754.1543521881104 |
+| 3 | Future airTemperature | 404.95314174228247 |
+| 4 | Historical airTemperature | 350.56960995992023 |
+| 5 | Past load day -2 | 250.48142645094129 |
+| 6 | Past load day -5 | 135.1273521847195 |
+| 7 | Past load day -3 | 123.76748614841037 |
+| 8 | Past load day -7 | 122.60042190551758 |
+| 9 | Past load day -6 | 94.41258218553331 |
+| 10 | Past load day -4 | 83.91455756293402 |
+
+### 校验与计算
+
+解释入口为`python run.py explain`，提供`verify`、`plan`、`compute`三个阶段，共用已安装的`requirements.txt`依赖：
+
+```bash
+# 核对5个处理后输入、论文案例的5份CSV和内置检查点
+python run.py explain --stage verify
+
+# 查看全部40组已完成主模型解释任务索引，不启动计算
+python run.py explain --stage plan
+
+# 默认Fox/H24/seed42，读取内置best.pt，输出到新目录
+python run.py explain --stage compute \
+  --output ./outputs/xai_recomputed --device cpu
+
+# 校验新计算的结果及其完成记录
+python run.py explain --stage verify --xai-root ./outputs/xai_recomputed
+```
+
+新生成的5份CSV位于`outputs/xai_recomputed/Fox/H24/seed42/`，同时保存`numerical_checks.json`与包含文件哈希、方法配置的`complete.json`。已有任务输出目录会被拒绝覆盖。`--data-root`可指定同一版本的处理后输入，`--device`支持`cpu`、`cuda`、`auto`，`--threads`默认2；计算默认使用CPU。
+
+### 数学与数据口径
+
+**三分量分解。** 连续十日窗口只按日历和实测温度选择，不按模型误差挑选。论文案例为2017-08-31 00:00至2017-09-09 23:00，每日00:00起报并拼接前24步。反标准化时，训练均值只分配给calendar base，modulation和residual只乘训练标准差；四簇求和后满足`forecast = base + modulation + residual`。CSV负荷单位为kWh，论文Fig.7(a)使用MWh。
+
+**原型与系数。** 原型保留标准化数值。prototype 0/1的工作日/休息日含义仅用于论文代表检查点，不自动推广到其他检查点。Fig.7(c)按目标时间分别对四簇alpha、gamma取算术平均；日历门控alpha在各簇共享。原`cycle_coefficients.csv`**没有beta列**，beta参与内部调制计算，但未作为独立列导出。
+
+**SHAP参考窗口。** 先筛选与解释起点具有相同钟点的训练起点，再取按时间排列、从0计数的索引`round((N-1)*0.5)`对应的真实窗口。该reference是**同钟点训练起点的中间位置窗口，不是逐特征中位数**。论文中“training-set same-hour medians”的措辞与这一实现存在区别，复核时以此处算法及代码为准。
+
+**分组与采样。** 21个互不重叠的特征组包括7个历史负荷日、5类天气的历史/未来窗口共10组，以及4类日历组。12个均匀测试起点与十日分解展示窗口是两套采样。每个起点使用16次随机排列，排列种子固定为42，和模型训练种子是不同参数；联盟评估批量固定为32。论文案例共有`12 × 24 × 21 = 6048`行归因，每组包含288个预测步，解释目标为四簇物理负荷预测之和。贡献及蒙特卡洛标准误的单位均为kWh；标准误反映排列估计误差，不是五个训练种子的波动。
+
+替换原始输入后，重新计算热特征与历史负荷统计；窗口前EMA状态、簇标识和时间索引保持固定。未来负荷单元不属于解释特征。模型沿用正式实验的实测未来天气，即oracle/known-weather设置；分解与SHAP是对固定模型的诊断，不建立天气或日历对实际用电的因果关系。
+
+### 40组索引与数值复核
+
+原归档已逐项核验**40个冻结检查点、200份对应CSV**，覆盖Fox/Rat×4个步长（24/48/96/168）×5个训练种子（42/2024/2025/777/1234）。[解释结果manifest](results/interpretability/manifest.json)保留全40组的来源和哈希索引；当前仓库只内置论文代表案例的6个文件，其余39组的结果与权重留在原归档。40组均为完整主模型的解释任务，不包含基线或消融解释结果。
+
+其他已完成案例可提供索引中哈希匹配的原`best.pt`重新计算，例如：
+
+```bash
+python run.py explain --stage compute \
+  --site Rat --horizon 168 --seed 1234 \
+  --checkpoint ./checkpoints/Rat/H168/seed1234/best.pt \
+  --output ./outputs/xai_rat168_seed1234 --device cuda
+
+python run.py explain --stage verify \
+  --site Rat --horizon 168 --seed 1234 \
+  --xai-root ./outputs/xai_rat168_seed1234
+```
+
+SHAP使用所选horizon的全部预测步；十日分解仍拼接每日起报的前24步。权重和处理后输入须通过原记录的哈希校验。
+
+已完整验证论文案例的12个起点：CPU重算相对原归档SHAP的单条贡献最大绝对差为0.001709 kWh，组平均绝对贡献最大差为0.000138 kWh，Top-10排名一致；分解预测最大差为0.003 kWh，原型值完全相同。不同设备与数值库可能产生轻微浮点差异，随仓库提供的原实验CSV未被重算值替换，原值以文件及其哈希为准。论文未采用的IG、时间分组/峰值SHAP及注意力热图未纳入本版。
+
 ## 实验结果
 
 以下为2026年11月已完成的正式测试结果，逐一保留五个种子，不自动平均或挑选最佳种子。**每个单元格为总负荷MAE / RMSE（kWh），仅展示时四舍五入至两位小数，越小越好。** 消融表中的完整模型复用同种子的主实验结果。
@@ -183,7 +278,7 @@ python scripts/prepare_data.py --raw-root ./data/raw \
 - [run_summary.csv](results/run_summary.csv)：360行，记录最佳epoch、验证选择指标、实际学习率、数值重试次数、来源与签名。
 - [manifest.json](manifest.json)的`results`字段：原实验来源、核验范围和两个结果文件的哈希。
 
-指标按全部起报点与预测步计算，测试窗可重叠。Peak_MAE使用测试段自身的90%分位，MAPE跳过零分母，NMAE以测试目标值极差归一化。w/o-ExoAtt、12月4日新增实验和可解释性部分不在发布范围中。本次整理不重跑正式实验；随包指标保持原始记录。
+指标按全部起报点与预测步计算，测试窗可重叠。Peak_MAE使用测试段自身的90%分位，MAPE跳过零分母，NMAE以测试目标值极差归一化。w/o-ExoAtt和12月4日新增实验不在发布范围中；论文可解释性计算与代表结果已纳入当前版本，详见上节。本次整理不重跑正式实验；随包指标保持原始记录。
 
 <details>
 <summary>种子 42：主实验与三个消融</summary>
