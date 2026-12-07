@@ -4,7 +4,7 @@
 
 <h3>Adaptive Cycle Decomposition and Exogenous Attention Fusion for Building Electricity Load Forecasting</h3>
 
-<p><strong>Multi-horizon campus load forecasting, exogenous-modulated cycle decomposition, and grouped-SHAP interpretability over 24–168 h</strong></p>
+<p><strong>Multi-horizon multi-building load forecasting, exogenous-modulated cycle decomposition, and grouped-SHAP interpretability over 24–168 h</strong></p>
 
 <p><code>Python 3.12</code> &nbsp;&middot;&nbsp; <code>PyTorch 2.8</code> &nbsp;&middot;&nbsp; <code>BDG2 Fox &amp; Rat</code> &nbsp;&middot;&nbsp; <code>500k–537k parameters</code></p>
 
@@ -18,15 +18,15 @@
 
 ## Overview
 
-AdaCycle-TimeXer forecasts hourly campus electricity loads over 24–168 h horizons. It unifies unsupervised building consumption-behavior clustering, Exogenous-Modulated Adaptive Cycle Decomposition (EM-ACD), residual self-attention, exogenous cross-attention, and peak-weighted optimization in a compact multi-step direct architecture.
+AdaCycle-TimeXer forecasts hourly multi-building electricity loads over 24–168 h horizons. It unifies unsupervised building consumption-behavior clustering, Exogenous-Modulated Adaptive Cycle Decomposition (EM-ACD), residual self-attention, exogenous cross-attention, and peak-weighted optimization in a compact multi-step direct architecture.
 
-End-to-end models trained on raw aggregate loads let dominant daily and weekly periodicities obscure non-periodic fluctuations, while static cycle templates degrade under holidays and extreme temperatures and campus-level aggregation masks heterogeneous building profiles. AdaCycle-TimeXer strips exogenous-modulated cycles upfront, forecasts behavioral clusters through shared learnable embeddings, and sums cluster outputs into total campus load.
+End-to-end models trained on raw aggregate loads let dominant daily and weekly periodicities obscure non-periodic fluctuations, while static cycle templates degrade under holidays and extreme temperatures and site-level aggregation masks heterogeneous building profiles. AdaCycle-TimeXer strips exogenous-modulated cycles upfront, forecasts behavioral clusters through shared learnable embeddings, and sums cluster outputs into total multi-building load.
 
 | Item | Setting |
 |---|---|
 | Input | 168 h historical cluster loads, 5 weather variables, 10 calendar features |
 | Forecast horizons | 24, 48, 96, 168 hours |
-| Datasets | BDG2 campuses — Fox (132 buildings), Rat (270 buildings) |
+| Datasets | BDG2 multi-building sites — Fox (132 buildings), Rat (270 buildings) |
 | Building clusters | `K = 4` behavioral clusters (`C1`–`C4`), summed to total load |
 | Cycle prototypes | 48 learnable parameters (`2 × 24 h`) |
 | Backbone | `d_model = 128`, 8 heads, 2 encoder layers, 24 h patches |
@@ -81,7 +81,7 @@ Each cell reports five-seed mean total-load **MAE / RMSE (kWh)**; lower is bette
 | Rat / 96 h | **1204.89** / **1634.67** | 1768.24 / 2355.72 | 1892.55 / 2523.98 | 1773.77 / 2353.12 | 1694.58 / 2269.80 | 1831.48 / 2467.58 |
 | Rat / 168 h | **1281.77** / **1724.78** | 2079.81 / 2760.36 | 2318.89 / 3095.82 | 2131.37 / 2806.28 | 2083.16 / 2752.54 | 2133.85 / 2899.14 |
 
-On Fox, AdaCycle-TimeXer cuts 168 h MAE and Peak-MAE by **6.2%** and **10.4%** over the strongest baseline while keeping MAPE within **1.61%–2.39%**. On the more heterogeneous Rat campus, it leads every horizon and metric, lowering 168 h MAE and Peak-MAE by **38.4%** and **60.5%** over the strongest baseline. Note that AdaCycle-TimeXer, its ablations, DAG, and GCGNet use observed target-hour weather (known-weather/oracle setting); TimeXer and CrossLinear use historical weather/calendar covariates; CycleNet uses historical load and cycle phase.
+On Fox, AdaCycle-TimeXer cuts 168 h MAE and Peak-MAE by **6.2%** and **10.4%** over the strongest baseline while keeping MAPE within **1.61%–2.39%**. On the more heterogeneous Rat site, it leads every horizon and metric, lowering 168 h MAE and Peak-MAE by **38.4%** and **60.5%** over the strongest baseline. Note that AdaCycle-TimeXer, its ablations, DAG, and GCGNet use observed target-hour weather (known-weather/oracle setting); TimeXer and CrossLinear use historical weather/calendar covariates; CycleNet uses historical load and cycle phase.
 
 ### Component Ablations
 
@@ -98,7 +98,7 @@ Each cell reports five-seed mean total-load **MAE / RMSE (kWh)** across the full
 | Rat / 96 h | **1204.89** / **1634.67** | 1737.83 / 2352.11 | 1881.18 / 2424.10 | 1778.84 / 2427.76 |
 | Rat / 168 h | **1281.77** / **1724.78** | 1945.65 / 2657.18 | 1859.58 / 2380.32 | 1924.57 / 2624.23 |
 
-Removing dynamic cycle stripping (`w/o-RCF`) or replacing it with a fixed 168 h vector (`StaticCycle`) causes substantial error degradation across all horizons, while removing behavioral clustering (`w/o-Cluster`) sharply increases error on the more heterogeneous Rat campus.
+Removing dynamic cycle stripping (`w/o-RCF`) or replacing it with a fixed 168 h vector (`StaticCycle`) causes substantial error degradation across all horizons, while removing behavioral clustering (`w/o-Cluster`) sharply increases error on the more heterogeneous Rat site.
 
 ## Interpretability
 
@@ -204,9 +204,9 @@ data/
         `-- unreleased_interpolation.npz
 ```
 
-Each campus covers 17,544 continuous local hours (`2016-01-01 00:00` to `2017-12-31 23:00`). Keep `unreleased_interpolation.npz` (`shape [17544, 3, C]`) alongside `hourly.csv`: it restores two-sided interpolation revisions not yet observable during the final 3 hours of each forecast origin.
+Each site covers 17,544 continuous local hours (`2016-01-01 00:00` to `2017-12-31 23:00`). Keep `unreleased_interpolation.npz` (`shape [17544, 3, C]`) alongside `hourly.csv`: it restores two-sided interpolation revisions not yet observable during the final 3 hours of each forecast origin.
 
-| Partition | Hours per campus | Boundary convention |
+| Partition | Hours per site | Boundary convention |
 |---|---:|---|
 | Train | 12,240 | Fitting scalers, peak thresholds, and `K = 4` clustering |
 | Validation | 1,752 | Target windows strictly inside validation; epoch selection only |
@@ -249,7 +249,7 @@ Defaults use bundled `data/processed/`, `--workers 1`, `--threads 2`, and `--cac
 python run.py --stage all --suite ablations --output ./outputs/ablations --device cuda
 ```
 
-This runs `AdaCycle-w/o-RCF`, `AdaCycle-w/o-Cluster`, and `AdaCycle-StaticCycle` across both campuses, four horizons, and five seeds (120 runs).
+This runs `AdaCycle-w/o-RCF`, `AdaCycle-w/o-Cluster`, and `AdaCycle-StaticCycle` across both sites, four horizons, and five seeds (120 runs).
 
 ### Verify and Recompute Interpretability
 
