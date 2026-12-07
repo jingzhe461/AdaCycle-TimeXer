@@ -1,6 +1,6 @@
 # AdaCycle-TimeXer
 
-Experimental code, data, and completed results for BDG2 electricity load forecasting. Includes the main model, five baselines, three ablations, five training seeds, and the interpretability computations and results for Section 3.7/Fig.7 of the paper. The organization follows [FA-M2TN](https://github.com/shuhaochen618-svg/FA-M2TN), separating data processing, models, training/evaluation, and interpretation by function, with unified invocation through `run.py`. The repository contains 47 files, including 21 Python files.
+Experimental code, data, and completed results for BDG2 electricity load forecasting. Includes the main model, five baselines, three ablations, five training seeds, and the interpretability computations and results for Section 3.7/Fig.7 of the paper. Data processing, models, training/evaluation, and interpretation are organized by function and accessed through `run.py`. The repository contains 45 files, including 21 Python files.
 
 This page directly presents the [five-seed experimental results](#experimental-results) and [interpretability analysis and SHAP Top-10 results](#interpretability-analysis).
 
@@ -10,7 +10,7 @@ Download the [current repository source](https://github.com/jingzhe461/AdaCycle-
 
 The **[full raw-data Release package experiments-v1.0.0](https://github.com/jingzhe461/AdaCycle-TimeXer/releases/download/experiments-v1.0.0/AdaCycle-TimeXer_code_data_results.zip)** (approximately 140 MB, 38 files) remains available, together with its [SHA256 checksum file](https://github.com/jingzhe461/AdaCycle-TimeXer/releases/download/experiments-v1.0.0/AdaCycle-TimeXer_code_data_results.zip.sha256). This is an archive of the older code, data, and results: its code still uses the old standalone script entry points and does not integrate the current interpretability module. To rebuild from the raw data, first download the current source, then extract `data/raw/electricity.csv` and `data/raw/electricity_cleaned.csv` from that Release package into the corresponding directory of the current project; these two electricity tables exceed 100 MiB and are not included directly in Git. The remaining data are already provided in the current repository, and `data/processed` in the Release is byte-for-byte identical to the current repository. Do not overwrite the current source with the old Release code.
 
-The earlier [data archive datasets-v1.0.0](https://github.com/jingzhe461/AdaCycle-TimeXer/releases/tag/datasets-v1.0.0) also remains available. [DATA_MANIFEST.csv](DATA_MANIFEST.csv) and [SHA256SUMS.txt](SHA256SUMS.txt) refer to that older data archive; [manifest.json](manifest.json) is authoritative for input and result verification in this experimental version. Data sources and attribution are listed in [DATA_SOURCES.md](DATA_SOURCES.md), and the original BDG2 license is in [BDG2-UPSTREAM-LICENSE.txt](BDG2-UPSTREAM-LICENSE.txt).
+[manifest.json](manifest.json) is authoritative for input and result verification in this experimental version. Data sources and attribution are listed in [DATA_SOURCES.md](DATA_SOURCES.md), and the original BDG2 license is in [BDG2-UPSTREAM-LICENSE.txt](BDG2-UPSTREAM-LICENSE.txt).
 
 ## Experimental Settings
 
@@ -27,7 +27,7 @@ The earlier [data archive datasets-v1.0.0](https://github.com/jingzhe461/AdaCycl
 
 ## Directory Structure
 
-The current Git repository contains 47 files, including 21 Python files. The training, preprocessing, and interpretation entry points are merged into `run.py`, the interpretability documentation is incorporated into this page, and the dedicated tests are merged into `tests/test_core.py`; numerical algorithms remain in separate modules. The two large electricity tables are obtained from the older Release above and are not counted among the 47 files. The tree below omits each package's `__init__.py`, `.gitattributes`, and the 4 existing files for data sources, licensing, and older checksums; details of the data files are provided in the “Data” section.
+The current Git repository contains 45 files, including 21 Python files. The training, preprocessing, and interpretation entry points are merged into `run.py`, the interpretability documentation is incorporated into this page, and the dedicated tests are merged into `tests/test_core.py`; numerical algorithms remain in separate modules. The two large electricity tables are obtained from the older Release above and are not counted among the 45 files. The tree below omits each package's `__init__.py`, `.gitattributes`, and the 2 data attribution and license files; details of the data files are provided in the “Data” section.
 
 ```text
 AdaCycle-TimeXer/
@@ -439,7 +439,7 @@ Metrics are computed over all forecast origins and leads; test windows may overl
 
 The code uses the final configurations of the completed experiments. Experiment protocols and fixed parameters, baseline adapters, data cleaning and preprocessing, testing and summarization, and batching and file utilities have each been consolidated. Each baseline is organized into one module, with shared network layers in `models/layers.py`. Training losses, validation-based early stopping, numerical retries, and temporal input boundaries are part of the experiment definition and retain their complete implementations.
 
-The directory structure and README result presentation follow [FA-M2TN](https://github.com/shuhaochen618-svg/FA-M2TN). Model implementations come from this project and the pinned baseline versions below. Full commits, parameter scripts, and historical source hashes are recorded in the `baselines` field of `manifest.json`. Historical hashes identify the original sources; the reorganized module paths are shown in the directory tree above.
+Model implementations come from this project and the pinned baseline versions below. Full commits, parameter scripts, and historical source hashes are recorded in the `baselines` field of `manifest.json`. Historical hashes identify the original sources; the reorganized module paths are shown in the directory tree above.
 
 | Implementation | Pinned Commit | License Record |
 | --- | --- | --- |

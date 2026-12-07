@@ -20,46 +20,29 @@ BDG2 files and BDG2-derived data are distributed subject to those upstream
 terms, including attribution and ShareAlike; no replacement software license
 is applied to them here.
 
-The bdg2-source.zip package preserves the 18 CSV files in this project's
-local BDG2 source collection, including raw meter readings, upstream-cleaned
-meter readings, building metadata, and weather. "Source" means the local
-input collection; files ending in _cleaned.csv were already cleaned upstream.
-Their contents were not changed for this release. This is not a mirror of
-the complete upstream repository or a claim of byte identity to its latest version.
+The current experimental inputs comprise four BDG2 source tables:
+`electricity.csv`, `electricity_cleaned.csv`, `weather.csv`, and `metadata.csv`.
+The two electricity tables are available in the
+[experiments-v1.0.0 Release package](https://github.com/jingzhe461/AdaCycle-TimeXer/releases/tag/experiments-v1.0.0);
+weather and building metadata are included in `data/raw/`.
+`electricity_cleaned.csv` was cleaned upstream and is used by the project's
+preprocessing pipeline. `electricity.csv` preserves the original readings
+for traceability. The source tables are unchanged local input copies, not
+a mirror of the complete upstream repository or a claim of byte identity
+to its latest version. Their SHA256 hashes are recorded in `manifest.json`.
 
-Fox and Rat hourly files and clustering/cleaning metadata in
-adacycle-processed.zip are project-derived data: meter screening, anomaly
-repair, imputation, hourly weather joins, cluster assignment and aggregation
-were performed by the AdaCycle-TimeXer project. They are not original
-unaltered BDG2 measurements. Existing values are preserved in this release.
-
-## Panama short-term electricity load forecasting
-
-Original contributor: Ernesto Aguilar Madrid.
-Aguilar Madrid, E. (2021). Short-term electricity load forecasting (Panama case
-study), Mendeley Data, V1. https://doi.org/10.17632/byx7sztj59.1
-Original dataset: https://data.mendeley.com/datasets/byx7sztj59/1
-Kaggle listing: https://www.kaggle.com/datasets/ernestojaguilar/shortterm-electricity-load-forecasting-panama
-License: Creative Commons Attribution 4.0 International (CC BY 4.0).
-https://creativecommons.org/licenses/by/4.0/
-
-Related publication: Aguilar Madrid, E.; Antonio, N. (2021). Short-Term
-Electricity Load Forecasting with Machine Learning. Information 12(2), 50.
-https://doi.org/10.3390/info12020050
-
-panama-source.zip contains this project's unchanged local copy of
-continuous dataset.csv (48,048 hourly rows). It is not the complete original
-dataset release with all associated spreadsheets and forecasts.
-The project-derived Panama.csv is truncated before 2020-03-01 and has a
-chronological split column added; its 45,215 rows and split sizes are
-recorded in cleaning_rules.json and splits.csv. Panama is included as an
-additional dataset retained in the project; the current manuscript focuses
-on the BDG2 Fox and Rat sites.
+The five files in `data/processed/` are project-derived experimental inputs:
+`cleaning_rules.json`, `Fox/hourly.csv`, `Fox/unreleased_interpolation.npz`,
+`Rat/hourly.csv`, and `Rat/unreleased_interpolation.npz`. Meter screening,
+anomaly repair, imputation, hourly weather joins, cluster assignment, and
+aggregation were performed by the AdaCycle-TimeXer project. These files
+preserve the values used in the completed Fox/Rat experiments; they are not
+original unaltered BDG2 measurements. Their SHA256 hashes are recorded in
+`manifest.json`. The archived cleaning rules retain historical metadata
+for an unused dataset; its data files are not included or required.
 
 ## Redistribution notes
 
 Retain original attribution, license information, and modification notices
 when redistributing these datasets. The original data authors retain their
 rights; publication here does not imply their endorsement of this project.
-No training code, model weights, prediction outputs, or manuscript files are
-included in these data packages.
